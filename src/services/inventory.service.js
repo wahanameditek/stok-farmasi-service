@@ -76,7 +76,7 @@ export default class InventoryService {
       );
       return response.data.payload;
     } catch (error) {
-      throw new ResizeObserver(`Gagal kirim pengiriman di layanan inventory.`, 500);
+      throw new ResponseError(`Gagal kirim pengiriman di layanan inventory.`, 500);
     }
   }
 
@@ -95,3 +95,4 @@ export default class InventoryService {
     }
   }
 }
+

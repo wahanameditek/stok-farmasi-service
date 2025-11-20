@@ -37,6 +37,7 @@ export default class PermintaanUnitHelper {
           permintaan_unit_item_uuid: item.uuid,
           item_medis_uuid: item.item_uuid,
           jumlah_permintaan: item.qty_permintaan,
+          jumlah_pengiriman: item.qty_pengiriman,
 
           nama_item: itemMedis?.name || "N/A",
           satuan_uuid: itemMedis?.satuan_kemasan_uuid || null,

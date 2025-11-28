@@ -16,7 +16,18 @@ export default class PermintaanUnitHelper {
             name: permintaan.lokasi_stok_tujuan.name,
           }
         : null,
+      lokasi_awal: permintaan.lokasi_stok_awal
+        ? {
+            uuid: permintaan.lokasi_stok_awal.uuid,
+            name: permintaan.lokasi_stok_awal.name,
+          }
+        : null,
       catatan: permintaan.catatan,
+      tanggal_verifikasi: permintaan.waktu_verifikasi,
+      catatan_verifikasi: permintaan.catatan_verifikasi,
+      catatan_pengiriman: permintaan.catatan_pengiriman,
+      alasan_batal: permintaan.alasan_batal,
+      alasan_batal_tolak: permintaan.alasan_batal_tolak,
       cito: permintaan.cito,
       total_item: permintaan.total_item,
       status: permintaan.status,

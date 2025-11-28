@@ -86,6 +86,11 @@ export default class PermintaanUnitRepository {
           as: "lokasi_stok_tujuan",
           attributes: ["uuid", "name"],
         },
+        {
+          model: LokasiStokModel,
+          as: "lokasi_stok_awal",
+          attributes: ["uuid", "name"],
+        },
       ],
     };
   }
@@ -112,12 +117,22 @@ export default class PermintaanUnitRepository {
     const lokasiTujuanInclude = includeClause.find(
       (inc) => inc.as === "lokasi_stok_tujuan"
     );
+    const lokasiAwalInclude = includeClause.find(
+      (inc) => inc.as === "lokasi_stok_awal"
+    );
+    
 
     if (query.nama_lokasi_tujuan && lokasiTujuanInclude) {
       lokasiTujuanInclude.where = {
         name: { [Op.iLike]: `%${query.nama_lokasi_tujuan}%` },
       };
       lokasiTujuanInclude.required = true;
+    }
+    if (query.nama_lokasi_awal && lokasiAwalInclude) {
+      lokasiAwalInclude.where = {
+        name: { [Op.iLike]: `%${query.nama_lokasi_awal}%` },
+      };
+      lokasiAwalInclude.required = true;
     }
 
     // pagination

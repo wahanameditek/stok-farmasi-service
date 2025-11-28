@@ -36,11 +36,24 @@ export default class PermintaanUnitService {
 
       if (!result) {
         throw new ResponseError(
-          `Permintaan unit dengan UUID ${uuid} tidak ditemukan atau bukan milik faskes Anda.`, 404
+          `Permintaan unit dengan UUID ${uuid} tidak ditemukan atau bukan milik faskes Anda.`,
+          404
         );
       }
 
       return { data: PermintaanUnitHelper.mapPermintaanUnit(result) };
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  static async searchitem(query, faskesUuid) {
+    try {
+      const result = await PermintaanUnitRepository.searchitem(
+        query,
+        faskesUuid
+      );
+      return result;
     } catch (error) {
       throw error;
     }
@@ -91,18 +104,6 @@ export default class PermintaanUnitService {
       return result;
     } catch (error) {
       await transaction.rollback();
-      throw error;
-    }
-  }
-
-  static async searchitem(query, faskesUuid) {
-    try {
-      const result = await PermintaanUnitRepository.searchitem(
-        query,
-        faskesUuid
-      );
-      return result;
-    } catch (error) {
       throw error;
     }
   }
@@ -179,6 +180,7 @@ export default class PermintaanUnitService {
             quantity: i.qty_pengiriman,
           })),
           catatan_verifikasi: validatedData.catatan_verifikasi || null,
+          waktu_verifikasi: Date.now(),
         };
         return await InventoryService.verifikasiPengiriman(
           uuid,

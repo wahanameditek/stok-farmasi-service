@@ -3,7 +3,6 @@ import ResponseError from "../errors/ResponseError.js";
 
 export default class InventoryService {
   static async catatPengeluaranUnit(dataMutasi, token) {
-
     const payload = {
       jenis_pengeluaran: dataMutasi.jenis_pengeluaran,
       jenis_item: dataMutasi.jenis_item,
@@ -24,14 +23,16 @@ export default class InventoryService {
     if (dataMutasi.jenis_pengeluaran === "pengeluaran tanpa permintaan") {
       if (!dataMutasi.lokasi_stok_tujuan_uuid) {
         throw new ResponseError(
-          `Lokasi stok tujuan wajib diisi untuk jenis 'pengeluaran tanpa permintaan'.`, 400
+          `Lokasi stok tujuan wajib diisi untuk jenis 'pengeluaran tanpa permintaan'.`,
+          400
         );
       }
       payload.lokasi_stok_tujuan_uuid = dataMutasi.lokasi_stok_tujuan_uuid;
     } else if (dataMutasi.jenis_pengeluaran === "pemusnahan barang") {
       if (!dataMutasi.jenis_pemusnahan) {
         throw new ResponseError(
-          `Jenis pemusnahan wajib diisi untuk 'pemusnahan barang'.`, 400
+          `Jenis pemusnahan wajib diisi untuk 'pemusnahan barang'.`,
+          400
         );
       }
       payload.jenis_pemusnahan = dataMutasi.jenis_pemusnahan;
@@ -43,12 +44,14 @@ export default class InventoryService {
       });
     } catch (error) {
       throw new ResponseError(
-        `Gagal mencatat pengeluaran di layanan inventory.`, 500
+        `Gagal mencatat pengeluaran di layanan inventory.`,
+        500
       );
     }
   }
 
   static async verifikasiPengiriman(permintaanUuid, body, token) {
+    console.log("body", body);
     try {
       const response = await inventoryAPI.put(
         `/inventory/pengiriman-unit/verifikasi/${permintaanUuid}`,
@@ -60,7 +63,8 @@ export default class InventoryService {
       return response.data.payload;
     } catch (error) {
       throw new ResponseError(
-        `Gagal verifikasi pengiriman di layanan inventory.`, 500
+        `Gagal verifikasi pengiriman di layanan inventory.`,
+        500
       );
     }
   }
@@ -76,7 +80,10 @@ export default class InventoryService {
       );
       return response.data.payload;
     } catch (error) {
-      throw new ResizeObserver(`Gagal kirim pengiriman di layanan inventory.`, 500);
+      throw new ResponseError(
+        `Gagal kirim pengiriman di layanan inventory.`,
+        500
+      );
     }
   }
 
@@ -90,7 +97,8 @@ export default class InventoryService {
       return response.data.payload || { message: "Pembatalan berhasil" };
     } catch (error) {
       throw new ResponseError(
-        `Gagal membatalkan pengiriman di layanan inventory.`, 500
+        `Gagal membatalkan pengiriman di layanan inventory.`,
+        500
       );
     }
   }

@@ -23,6 +23,9 @@ const createPermintaanUnitSchema = z.object({
   jenis_stok: z
     .string({ required_error: "jenis_stok harus diisi." })
     .min(1, { message: "jenis_stok tidak boleh kosong." }),
+  jenis_item: z
+    .string({ required_error: "jenis_item harus diisi." })
+    .min(1, { message: "jenis_item tidak boleh kosong." }),
   lokasi_stok_awal_uuid: z
     .string({ required_error: "lokasi_stok_awal_uuid harus diisi." })
     .uuid({ message: "lokasi_stok_awal_uuid harus berupa UUID yang valid." }),

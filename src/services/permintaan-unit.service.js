@@ -80,7 +80,7 @@ export default class PermintaanUnitService {
         ...validatedData,
         jenis_stok_uuid: validatedData.jenis_stok_uuid,
         jenis_stok_name: validatedData.jenis_stok,
-        jenis_item: validatedData.kategori_item,
+        jenis_item: validatedData.jenis_item,
 
         uuid: uuidv7(),
         no_permintaan: generateNoPermintaanUnit(),
